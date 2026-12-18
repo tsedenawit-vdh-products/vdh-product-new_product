@@ -1,18 +1,25 @@
 {
   "schema_version": "1",
   "product_id": "new_product",
-  "version": "1.0.0",
-  "order_id": "check-order_id",
+  "version": "2.0.0",
+  "order_id": "check-order_id-change",
   "run_id": "check-run_id",
   "client_name": "check-client_name",
   "request_text": "",
-  "discovered_at": "2026-12-18T04:30:13.142Z",
+  "discovered_at": "2026-12-18T04:30:13.243Z",
   "brief": "",
   "services": [],
   "personas": [],
   "policy_docs": {},
   "discovery_qa": [],
-  "rules": [],
+  "rules": [
+    {
+      "id": "CHANGE-2.0.0",
+      "source": "change:check-order_id-change",
+      "category": "change",
+      "summary": "check-request_text"
+    }
+  ],
   "approval_policy": {
     "threshold_cents": null,
     "channel": null,
@@ -41,5 +48,13 @@
       "reason": "Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy."
     }
   ],
-  "change_history": []
+  "change_history": [
+    {
+      "version": "2.0.0",
+      "order_id": "check-order_id-change",
+      "request_text": "check-request_text",
+      "applied_at": "2026-12-18T04:30:13.243Z",
+      "notes": "Applied change order check-order_id-change"
+    }
+  ]
 }

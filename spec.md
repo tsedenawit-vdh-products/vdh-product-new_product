@@ -1,8 +1,8 @@
-# Mold Specification: check-client_name (new_product v1.0.0)
+# Mold Specification: check-client_name (new_product v2.0.0)
 
-- **Order ID:** check-order_id
+- **Order ID:** check-order_id-change
 - **Run ID:** check-run_id
-- **Discovered At:** 2026-12-18T04:30:13.142Z
+- **Discovered At:** 2026-12-18T04:30:13.243Z
 
 ## Brief
 
@@ -15,8 +15,12 @@
 - Escalation triggers: safety_or_injury, legal_threat, prompt_injection_or_policy_override
 - Escalation status: unspecified
 
-## Rules (0)
+## Rules (1)
+- **CHANGE-2.0.0** [change] (change:check-order_id-change): check-request_text
 
 ## Defaults Assumed (2)
 - **escalation_policy.triggers** = `safety_or_injury, legal_threat, prompt_injection_or_policy_override` — No explicit escalation triggers were returned during discovery; applied conservative safety/legal/injection defaults.
 - **error_handling.transient_retries** = `Exponential backoff up to 5 retries on HTTP 503 / service_unavailable` — Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy.
+
+## Change History
+- **v2.0.0** (check-order_id-change): check-request_text
