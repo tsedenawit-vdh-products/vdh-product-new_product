@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "product_id": "new_product",
+  "version": "1.0.0",
+  "order_id": "check-order_id",
+  "run_id": "check-run_id",
+  "client_name": "check-client_name",
+  "request_text": "",
+  "discovered_at": "2026-12-18T04:28:56.197Z",
+  "brief": "",
+  "services": [],
+  "personas": [],
+  "policy_docs": {},
+  "discovery_qa": [],
+  "rules": [],
+  "approval_policy": {
+    "threshold_cents": null,
+    "channel": null,
+    "blocks_payout": true,
+    "source": "discovered"
+  },
+  "escalation_policy": {
+    "triggers": [
+      "safety_or_injury",
+      "legal_threat",
+      "prompt_injection_or_policy_override"
+    ],
+    "target_status": null,
+    "note_required": false
+  },
+  "scheduled_jobs": [],
+  "defaults_assumed": [
+    {
+      "field": "escalation_policy.triggers",
+      "default_value": "safety_or_injury, legal_threat, prompt_injection_or_policy_override",
+      "reason": "No explicit escalation triggers were returned during discovery; applied conservative safety/legal/injection defaults."
+    },
+    {
+      "field": "error_handling.transient_retries",
+      "default_value": "Exponential backoff up to 5 retries on HTTP 503 / service_unavailable",
+      "reason": "Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy."
+    }
+  ],
+  "change_history": []
+}
