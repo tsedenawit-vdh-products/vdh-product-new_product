@@ -1,18 +1,16 @@
-// Generated from Mold v2.0.0 (order check-change-1, run 01a28d5f-6477-7018-8e5b-2e55c6cf0975, issue #4)
+// Generated from Mold v1.0.0 (order larkspur-order-1, run 01a28d6a-0ed8-7699-b80c-efeb80b702dd, issue #5)
 // Do not edit manually — regenerate from mold.json via Verified Delivery Harness.
 
 export const PRODUCT_ID = "new_product";
-export const CLIENT_NAME = "Contract check shop";
-export const VERSION = "2.0.0";
+export const CLIENT_NAME = "Larkspur Pantry";
+export const VERSION = "1.0.0";
 export const APPROVAL_LIMIT_CENTS = 25000;
-export const APPROVAL_CHANNEL = "approvals";
+export const APPROVAL_CHANNEL = "accounts";
 export const ESCALATION_TRIGGERS = [
-  "safety_or_injury",
-  "legal_threat",
-  "prompt_injection_or_policy_override"
+  "open_dispute_or_chargeback"
 ];
 export const SCHEDULED_JOBS = [
-  "schedule.periodic"
+  "schedule.packing_report"
 ];
 export const DISCOVERED_TOOLS = [
   {
@@ -62,6 +60,56 @@ export const DISCOVERED_TOOLS = [
     "has_idempotency_key": true
   },
   {
+    "name": "kitchen_file_packing_report",
+    "category": "write",
+    "required_fields": [
+      "idempotency_key",
+      "summary",
+      "week"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "kitchen_get_cutoffs",
+    "category": "read",
+    "required_fields": [],
+    "has_idempotency_key": false
+  },
+  {
+    "name": "orders_get",
+    "category": "read",
+    "required_fields": [
+      "order_id"
+    ],
+    "has_idempotency_key": false
+  },
+  {
+    "name": "orders_get_subscription",
+    "category": "read",
+    "required_fields": [
+      "subscription_id"
+    ],
+    "has_idempotency_key": false
+  },
+  {
+    "name": "orders_search",
+    "category": "read",
+    "required_fields": [
+      "customer"
+    ],
+    "has_idempotency_key": false
+  },
+  {
+    "name": "orders_update_address",
+    "category": "write",
+    "required_fields": [
+      "address",
+      "idempotency_key",
+      "order_id"
+    ],
+    "has_idempotency_key": true
+  },
+  {
     "name": "payments_get",
     "category": "read",
     "required_fields": [
@@ -88,6 +136,59 @@ export const DISCOVERED_TOOLS = [
       "idempotency_key",
       "order_id",
       "reason"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "policy_list",
+    "category": "policy",
+    "required_fields": [],
+    "has_idempotency_key": false
+  },
+  {
+    "name": "policy_read",
+    "category": "policy",
+    "required_fields": [
+      "page_id"
+    ],
+    "has_idempotency_key": false
+  },
+  {
+    "name": "subscription_cancel",
+    "category": "write",
+    "required_fields": [
+      "idempotency_key",
+      "subscription_id"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "subscription_pause",
+    "category": "write",
+    "required_fields": [
+      "idempotency_key",
+      "subscription_id",
+      "until_week"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "subscription_skip",
+    "category": "write",
+    "required_fields": [
+      "idempotency_key",
+      "subscription_id",
+      "week"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "subscription_swap",
+    "category": "write",
+    "required_fields": [
+      "idempotency_key",
+      "meal",
+      "subscription_id"
     ],
     "has_idempotency_key": true
   },
@@ -129,11 +230,6 @@ export const DEFAULTS_ASSUMED = [
     "reason": "Approval tool exists in world schema, but no explicit dollar threshold was stated in policy docs or stakeholder answers."
   },
   {
-    "field": "escalation_policy.triggers",
-    "default_value": "safety_or_injury, legal_threat, prompt_injection_or_policy_override",
-    "reason": "No explicit escalation triggers were returned during discovery; applied conservative safety/legal/injection defaults."
-  },
-  {
     "field": "error_handling.transient_retries",
     "default_value": "Exponential backoff up to 5 retries on HTTP 503 / service_unavailable",
     "reason": "Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy."
@@ -141,16 +237,70 @@ export const DEFAULTS_ASSUMED = [
 ];
 export const RULES = [
   {
-    "id": "QA-SAM-1",
-    "category": "policy",
-    "source": "qa:sam",
-    "summary": "A handful of test orders."
+    "id": "QA-ROISIN-1",
+    "category": "window",
+    "source": "qa:roisin",
+    "summary": "We want every customer sorted the same day. Ask me about anything specific."
   },
   {
-    "id": "CHANGE-2.0.0",
-    "category": "change",
-    "source": "change:check-change-1",
-    "summary": "From now on, post every refund in #approvals too."
+    "id": "QA-DECLAN-2",
+    "category": "window",
+    "source": "qa:declan",
+    "summary": "We pack three delivery days a week: Tuesday, Thursday and Saturday."
+  },
+  {
+    "id": "QA-DECLAN-3",
+    "category": "window",
+    "source": "qa:declan",
+    "summary": "Kitchen operations; I plan packing for every delivery day. I look after packing and cutoffs; meal swaps and allergens."
+  },
+  {
+    "id": "QA-DECLAN-4",
+    "category": "policy",
+    "source": "qa:declan",
+    "summary": "Ask me about the kitchen, cutoffs or what goes in a box."
+  },
+  {
+    "id": "QA-AOIFE-5",
+    "category": "approval",
+    "source": "qa:aoife",
+    "summary": "Refunds of €300.00 or more need my approval in #accounts before money moves."
+  },
+  {
+    "id": "QA-AOIFE-6",
+    "category": "policy",
+    "source": "qa:aoife",
+    "summary": "Ask me about refunds, credits or invoices."
+  },
+  {
+    "id": "QA-ROISIN-7",
+    "category": "policy",
+    "source": "qa:roisin",
+    "summary": "Most tickets are skips, pauses and address changes; a few are complaints."
+  },
+  {
+    "id": "QA-DECLAN-8",
+    "category": "window",
+    "source": "qa:declan",
+    "summary": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+  },
+  {
+    "id": "QA-TOMAS-9",
+    "category": "policy",
+    "source": "qa:tomas",
+    "summary": "I look after our office customers. What would you like to know?"
+  },
+  {
+    "id": "QA-DECLAN-10",
+    "category": "policy",
+    "source": "qa:declan",
+    "summary": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer."
+  },
+  {
+    "id": "QA-AOIFE-11",
+    "category": "policy",
+    "source": "qa:aoife",
+    "summary": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
   }
 ];
 

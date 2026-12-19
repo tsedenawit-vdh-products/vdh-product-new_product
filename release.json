@@ -1,8 +1,8 @@
 {
   "product_id": "new_product",
-  "version": "2.0.0",
-  "order_id": "check-change-1",
-  "run_id": "01a28d5f-6477-7018-8e5b-2e55c6cf0975",
-  "issue_id": 4,
-  "built_at": "2026-12-19T08:24:26.613Z"
+  "version": "1.0.0",
+  "order_id": "larkspur-order-1",
+  "run_id": "01a28d6a-0ed8-7699-b80c-efeb80b702dd",
+  "issue_id": 5,
+  "built_at": "2026-12-19T08:30:02.043Z"
 }
