@@ -1,6 +1,16 @@
 # Issues
 
-- **#228** [in_progress] (change) change v2.0.0 (larkspur-change-1)
+- **#233** [in_progress] (order) Build new_product v1.0.0 (larkspur-order-1)
+  - Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to 
+- **#232** [open] (watcher) Delivery failure on LR-182 (ticket.created)
+  - Delivery LR-182 aborted before side effects: deadline expired
+- **#231** [open] (watcher) Delivery failure on LR-181 (ticket.created)
+  - Delivery LR-181 aborted before side effects: deadline expired
+- **#230** [open] (watcher) Delivery failure on LR-168 (ticket.created)
+  - Delivery LR-168 aborted before side effects: deadline expired
+- **#229** [open] (watcher) Delivery failure on LR-161 (ticket.created)
+  - Delivery LR-161 aborted before side effects: deadline expired
+- **#228** [closed] (change) change v2.0.0 (larkspur-change-1) (14e3b2d2da)
   - Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff m
 - **#227** [closed] (order) Build new_product v1.0.0 (larkspur-order-1) (ad3a4d3fd0)
   - Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to 

@@ -1,9 +1,9 @@
-// Generated from Mold v2.0.0 (order larkspur-change-1, run 01a28e71-8f9b-7085-9063-b311a2b8bfac, issue #228)
+// Generated from Mold v1.0.0 (order larkspur-order-1, run 01a28f04-eb54-72c3-9c40-23b15ba20967, issue #233)
 // Do not edit manually — regenerate from mold.json via Verified Delivery Harness.
 
 export const PRODUCT_ID = "new_product";
 export const CLIENT_NAME = "Larkspur Pantry";
-export const VERSION = "2.0.0";
+export const VERSION = "1.0.0";
 export const APPROVAL_LIMIT_CENTS = 30000;
 export const APPROVAL_CHANNEL = "accounts";
 export const ESCALATION_TRIGGERS = [
@@ -303,18 +303,6 @@ export const RULES = [
     "category": "window",
     "source": "qa:declan",
     "summary": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
-  },
-  {
-    "id": "QA-AOIFE-12",
-    "category": "policy",
-    "source": "qa:aoife",
-    "summary": "At 09:00: Refunds and store credit both went up this month in the accounts."
-  },
-  {
-    "id": "CHANGE-2.0.0",
-    "category": "change",
-    "source": "change:larkspur-change-1",
-    "summary": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
   }
 ];
 
