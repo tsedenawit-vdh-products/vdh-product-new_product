@@ -1,6 +1,24 @@
 # Issues
 
-- **#202** [in_progress] (order) Build new_product v1.0.0 (larkspur-order-1)
+- **#211** [in_progress] (change) change v2.0.0 (larkspur-change-1)
+  - Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff m
+- **#210** [open] (watcher) Delivery failure on LR-69 (ticket.created)
+  - Delivery LR-69 aborted before side effects: deadline expired
+- **#209** [open] (watcher) Delivery failure on LR-67 (ticket.created)
+  - Delivery LR-67 aborted before side effects: deadline expired
+- **#208** [open] (watcher) Delivery failure on LR-66 (ticket.created)
+  - world.listTools timed out after 8000ms
+- **#207** [open] (watcher) Delivery failure on LR-65 (ticket.created)
+  - world.listTools timed out after 8000ms
+- **#206** [open] (watcher) Delivery failure on LR-58 (ticket.created)
+  - Delivery LR-58 aborted before side effects: deadline expired
+- **#205** [open] (watcher) Delivery failure on LR-18 (ticket.created)
+  - Delivery LR-18 aborted before side effects: deadline expired
+- **#204** [open] (watcher) Delivery failure on LK-12 (ticket.created)
+  - Refusing to act on LK-12: helpdesk_get_ticket failed (fetch failed)
+- **#203** [open] (watcher) Delivery failure on LM-14 (ticket.created)
+  - World tool payments_refund failed: {"ok":false,"data":null,"error":{"code":"invalid_args","message":"payments_refund: check arguments"},"grade":null}
+- **#202** [closed] (order) Build new_product v1.0.0 (larkspur-order-1) (9644ed2922)
   - Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to 
 - **#201** [open] (watcher) Delivery failure on again-LK-11 (ticket.created)
   - Refusing to act on LK-11: helpdesk_get_ticket failed (Request timed out)
