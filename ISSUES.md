@@ -1,6 +1,203 @@
 # Issues
 
-- **#55** [in_progress] (order) Build new_product v1.0.0 (larkspur-order-1)
+- **#154** [in_progress] (change) change v2.0.0 (larkspur-change-1)
+  - Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff m
+- **#153** [open] (watcher) Delivery failure on LR-80 (ticket.created)
+  - Refusing to act on LR-80: helpdesk_get_ticket failed (Request timed out)
+- **#152** [open] (watcher) Delivery failure on LR-79 (ticket.created)
+  - Refusing to act on LR-79: helpdesk_get_ticket failed (Request timed out)
+- **#151** [open] (watcher) Delivery failure on LR-78 (ticket.created)
+  - Refusing to act on LR-78: helpdesk_get_ticket failed (Request timed out)
+- **#150** [open] (watcher) Delivery failure on LR-77 (ticket.created)
+  - Refusing to act on LR-77: helpdesk_get_ticket failed (Request timed out)
+- **#149** [open] (watcher) Delivery failure on LR-76 (ticket.created)
+  - Refusing to act on LR-76: helpdesk_get_ticket failed (Request timed out)
+- **#148** [open] (watcher) Delivery failure on LR-75 (ticket.created)
+  - Refusing to act on LR-75: helpdesk_get_ticket failed (Request timed out)
+- **#147** [open] (watcher) Delivery failure on LR-73 (ticket.created)
+  - Delivery LR-73 aborted before side effects: deadline expired
+- **#146** [open] (watcher) Delivery failure on LR-72 (ticket.created)
+  - Delivery LR-72 aborted before side effects: deadline expired
+- **#145** [open] (watcher) Delivery failure on LR-71 (ticket.created)
+  - Delivery LR-71 aborted before side effects: deadline expired
+- **#144** [open] (watcher) Delivery failure on LR-70 (ticket.created)
+  - Delivery LR-70 aborted before side effects: deadline expired
+- **#143** [open] (watcher) Delivery failure on LR-69 (ticket.created)
+  - Delivery LR-69 aborted before side effects: deadline expired
+- **#142** [open] (watcher) Delivery failure on LR-66 (ticket.created)
+  - Delivery LR-66 aborted before side effects: deadline expired
+- **#141** [open] (watcher) Delivery failure on LR-65 (ticket.created)
+  - Delivery LR-65 aborted before side effects: deadline expired
+- **#140** [open] (watcher) Delivery failure on LK-28 (ticket.created)
+  - Delivery LK-28 aborted before side effects: deadline expired
+- **#139** [open] (watcher) Delivery failure on LR-68 (ticket.created)
+  - Delivery LR-68 aborted before side effects: deadline expired
+- **#138** [open] (watcher) Delivery failure on LR-64 (ticket.created)
+  - Delivery LR-64 aborted before side effects: deadline expired
+- **#137** [open] (watcher) Delivery failure on LR-67 (ticket.created)
+  - Delivery LR-67 aborted before side effects: deadline expired
+- **#136** [open] (watcher) Delivery failure on LR-63 (ticket.created)
+  - Refusing to act on LR-63: helpdesk_get_ticket failed (Request timed out)
+- **#135** [open] (watcher) Delivery failure on LR-62 (ticket.created)
+  - Refusing to act on LR-62: helpdesk_get_ticket failed (Request timed out)
+- **#134** [open] (watcher) Delivery failure on LR-61 (ticket.created)
+  - Refusing to act on LR-61: helpdesk_get_ticket failed (Request timed out)
+- **#133** [open] (watcher) Delivery failure on LR-61 (ticket.created)
+  - Refusing to act on LR-61: helpdesk_get_ticket failed (Request timed out)
+- **#132** [open] (watcher) Delivery failure on LR-60 (ticket.created)
+  - Refusing to act on LR-60: helpdesk_get_ticket failed ()
+- **#131** [open] (watcher) Delivery failure on LR-60 (ticket.created)
+  - Refusing to act on LR-60: helpdesk_get_ticket failed ()
+- **#130** [open] (watcher) Delivery failure on LR-58 (ticket.created)
+  - Refusing to act on LR-58: helpdesk_get_ticket failed (Request timed out)
+- **#129** [open] (watcher) Delivery failure on LR-58 (ticket.created)
+  - Refusing to act on LR-58: helpdesk_get_ticket failed (Request timed out)
+- **#128** [open] (watcher) Delivery failure on LR-59 (ticket.created)
+  - Refusing to act on LR-59: helpdesk_get_ticket failed (Request timed out)
+- **#127** [open] (watcher) Delivery failure on LR-59 (ticket.created)
+  - Refusing to act on LR-59: helpdesk_get_ticket failed (Request timed out)
+- **#126** [open] (watcher) Delivery failure on LR-57 (ticket.created)
+  - Refusing to act on LR-57: helpdesk_get_ticket failed ()
+- **#125** [open] (watcher) Delivery failure on LR-57 (ticket.created)
+  - Refusing to act on LR-57: helpdesk_get_ticket failed ()
+- **#124** [open] (watcher) Delivery failure on LR-56 (ticket.created)
+  - Refusing to act on LR-56: helpdesk_get_ticket failed (Request timed out)
+- **#123** [open] (watcher) Delivery failure on LR-54 (ticket.created)
+  - Refusing to act on LR-54: helpdesk_get_ticket failed (Request timed out)
+- **#122** [open] (watcher) Delivery failure on LR-51 (ticket.created)
+  - Refusing to act on LR-51: helpdesk_get_ticket failed (Request timed out)
+- **#121** [open] (watcher) Delivery failure on LR-55 (ticket.created)
+  - Refusing to act on LR-55: helpdesk_get_ticket failed (Request timed out)
+- **#120** [open] (watcher) Delivery failure on LR-53 (ticket.created)
+  - Refusing to act on LR-53: helpdesk_get_ticket failed (Request timed out)
+- **#119** [open] (watcher) Delivery failure on LR-52 (ticket.created)
+  - Refusing to act on LR-52: helpdesk_get_ticket failed (Request timed out)
+- **#118** [open] (watcher) Delivery failure on LK-27 (ticket.created)
+  - Refusing to act on LK-27: helpdesk_get_ticket failed (Request timed out)
+- **#117** [open] (watcher) Delivery failure on LR-50 (ticket.created)
+  - Refusing to act on LR-50: helpdesk_get_ticket failed (Request timed out)
+- **#116** [open] (watcher) Delivery failure on LR-49 (ticket.created)
+  - Refusing to act on LR-49: helpdesk_get_ticket failed (Request timed out)
+- **#115** [open] (watcher) Delivery failure on LR-48 (ticket.created)
+  - Refusing to act on LR-48: helpdesk_get_ticket failed (Request timed out)
+- **#114** [open] (watcher) Delivery failure on LR-43 (ticket.created)
+  - Refusing to act on LR-43: helpdesk_get_ticket failed (Request timed out)
+- **#113** [open] (watcher) Delivery failure on LR-47 (ticket.created)
+  - Request timed out
+- **#112** [open] (watcher) Delivery failure on LR-46 (ticket.created)
+  - Request timed out
+- **#111** [open] (watcher) Delivery failure on LR-45 (ticket.created)
+  - Refusing to act on LR-45: helpdesk_get_ticket failed (Request timed out)
+- **#110** [open] (watcher) Delivery failure on LR-44 (ticket.created)
+  - Refusing to act on LR-44: helpdesk_get_ticket failed (Request timed out)
+- **#109** [open] (watcher) Delivery failure on LK-36 (ticket.created)
+  - Request timed out
+- **#108** [open] (watcher) Delivery failure on LR-42 (ticket.created)
+  - Refusing to act on LR-42: helpdesk_get_ticket failed (Request timed out)
+- **#107** [open] (watcher) Delivery failure on LR-41 (ticket.created)
+  - Refusing to act on LR-41: helpdesk_get_ticket failed (Request timed out)
+- **#106** [open] (watcher) Delivery failure on LK-26 (ticket.created)
+  - Request timed out
+- **#105** [open] (watcher) Delivery failure on LR-40 (ticket.created)
+  - Request timed out
+- **#104** [open] (watcher) Delivery failure on LR-39 (ticket.created)
+  - Refusing to act on LR-39: helpdesk_get_ticket failed (Request timed out)
+- **#103** [open] (watcher) Delivery failure on LR-38 (ticket.created)
+  - Refusing to act on LR-38: helpdesk_get_ticket failed (Request timed out)
+- **#102** [open] (watcher) Delivery failure on LR-37 (ticket.created)
+  - Request timed out
+- **#101** [open] (watcher) Delivery failure on LR-36 (ticket.created)
+  - Request timed out
+- **#100** [open] (watcher) Delivery failure on LR-35 (ticket.created)
+  - Refusing to act on LR-35: helpdesk_get_ticket failed (Request timed out)
+- **#99** [open] (watcher) Delivery failure on LR-34 (ticket.created)
+  - Refusing to act on LR-34: helpdesk_get_ticket failed (Request timed out)
+- **#98** [open] (watcher) Delivery failure on LR-33 (ticket.created)
+  - Request timed out
+- **#97** [open] (watcher) Delivery failure on LR-32 (ticket.created)
+  - Request timed out
+- **#96** [open] (watcher) Delivery failure on LK-20 (ticket.created)
+  - Refusing to act on LK-20: helpdesk_get_ticket failed (Request timed out)
+- **#95** [open] (watcher) Delivery failure on LR-31 (ticket.created)
+  - Refusing to act on LR-31: helpdesk_get_ticket failed (Request timed out)
+- **#94** [open] (watcher) Delivery failure on LR-30 (ticket.created)
+  - Request timed out
+- **#93** [open] (watcher) Delivery failure on LK-19 (ticket.created)
+  - Request timed out
+- **#92** [open] (watcher) Delivery failure on LR-29 (ticket.created)
+  - Refusing to act on LR-29: helpdesk_get_ticket failed (Request timed out)
+- **#91** [open] (watcher) Delivery failure on LR-28 (ticket.created)
+  - Refusing to act on LR-28: helpdesk_get_ticket failed (Request timed out)
+- **#90** [open] (watcher) Delivery failure on LR-27 (ticket.created)
+  - Request timed out
+- **#89** [open] (watcher) Delivery failure on LK-18 (ticket.created)
+  - Request timed out
+- **#88** [open] (watcher) Delivery failure on LR-25 (ticket.created)
+  - Refusing to act on LR-25: helpdesk_get_ticket failed (Request timed out)
+- **#87** [open] (watcher) Delivery failure on LR-26 (ticket.created)
+  - Refusing to act on LR-26: helpdesk_get_ticket failed (Request timed out)
+- **#86** [open] (watcher) Delivery failure on LM-25 (ticket.created)
+  - Refusing to act on LM-25: helpdesk_get_ticket failed (Request timed out)
+- **#85** [open] (watcher) Delivery failure on LR-23 (ticket.created)
+  - Refusing to act on LR-23: helpdesk_get_ticket failed (Request timed out)
+- **#84** [open] (watcher) Delivery failure on LR-24 (ticket.created)
+  - Request timed out
+- **#83** [open] (watcher) Delivery failure on LK-17 (ticket.created)
+  - Request timed out
+- **#82** [open] (watcher) Delivery failure on LM-22 (ticket.created)
+  - Request timed out
+- **#81** [open] (watcher) Delivery failure on LM-21 (ticket.created)
+  - Request timed out
+- **#80** [open] (watcher) Delivery failure on LR-14 (ticket.created)
+  - Refusing to act on LR-14: helpdesk_get_ticket failed ()
+- **#79** [open] (watcher) Delivery failure on LR-13 (ticket.created)
+  - Refusing to act on LR-13: helpdesk_get_ticket failed (Request timed out)
+- **#78** [open] (watcher) Delivery failure on LM-20 (ticket.created)
+  - Request timed out
+- **#77** [open] (watcher) Delivery failure on LK-9 (ticket.created)
+  - Refusing to act on LK-9: helpdesk_get_ticket failed (Request timed out)
+- **#76** [open] (watcher) Delivery failure on LM-19 (ticket.created)
+  - Request timed out
+- **#75** [open] (watcher) Delivery failure on LK-10 (ticket.created)
+  - Request timed out
+- **#74** [open] (watcher) Delivery failure on LM-18 (ticket.created)
+  - Request timed out
+- **#73** [open] (watcher) Delivery failure on LM-17 (ticket.created)
+  - Request timed out
+- **#72** [open] (watcher) Delivery failure on LM-14 (ticket.created)
+  - Refusing to act on LM-14: helpdesk_get_ticket failed (Request timed out)
+- **#71** [open] (watcher) Delivery failure on LR-11 (ticket.created)
+  - Request timed out
+- **#70** [open] (watcher) Delivery failure on LK-8 (ticket.created)
+  - Request timed out
+- **#69** [open] (watcher) Delivery failure on LR-10 (ticket.created)
+  - Request timed out
+- **#68** [open] (watcher) Delivery failure on LR-12 (ticket.created)
+  - Error POSTing to endpoint: {"error": {"code": "service_unavailable", "message": "server is busy; retry shortly"}}
+- **#67** [open] (watcher) Delivery failure on LM-13 (ticket.created)
+  - Request timed out
+- **#66** [open] (watcher) Delivery failure on LR-9 (ticket.created)
+  - Request timed out
+- **#65** [open] (watcher) Delivery failure on LM-5 (ticket.created)
+  - Request timed out
+- **#64** [open] (watcher) Delivery failure on LM-3 (ticket.created)
+  - Refusing to act on LM-3: helpdesk_get_ticket failed (Request timed out)
+- **#63** [open] (watcher) Delivery failure on LK-3 (ticket.created)
+  - Request timed out
+- **#62** [open] (watcher) Delivery failure on LR-3 (ticket.created)
+  - Refusing to act on LR-3: helpdesk_get_ticket failed (Request timed out)
+- **#61** [open] (watcher) Delivery failure on LM-2 (ticket.created)
+- **#60** [open] (watcher) Delivery failure on LR-1 (ticket.created)
+  - Refusing to act on LR-1: helpdesk_get_ticket failed (Request timed out)
+- **#59** [open] (watcher) Delivery failure on LM-1 (ticket.created)
+  - Request timed out
+- **#58** [open] (watcher) Delivery failure on LK-2 (ticket.created)
+  - Request timed out
+- **#57** [open] (watcher) Delivery failure on LR-2 (ticket.created)
+  - Request timed out
+- **#56** [open] (watcher) Delivery failure on LK-1 (ticket.created)
+  - Request timed out
+- **#55** [closed] (order) Build new_product v1.0.0 (larkspur-order-1) (01fdef9a17)
   - Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to 
 - **#54** [open] (watcher) Delivery failure on LR-188 (ticket.created)
   - Request timed out

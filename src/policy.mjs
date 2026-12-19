@@ -1,11 +1,11 @@
-// Generated from Mold v1.0.0 (order larkspur-order-1, run 01a28dd3-1300-72ee-a121-0dc36308d33e, issue #55)
+// Generated from Mold v2.0.0 (order larkspur-change-1, run 01a28dd3-1300-72ee-a121-0dc36308d33e, issue #154)
 // Do not edit manually — regenerate from mold.json via Verified Delivery Harness.
 
 export const PRODUCT_ID = "new_product";
 export const CLIENT_NAME = "Larkspur Pantry";
-export const VERSION = "1.0.0";
-export const APPROVAL_LIMIT_CENTS = 25000;
-export const APPROVAL_CHANNEL = "office-orders";
+export const VERSION = "2.0.0";
+export const APPROVAL_LIMIT_CENTS = 2000;
+export const APPROVAL_CHANNEL = "accounts";
 export const ESCALATION_TRIGGERS = [
   "prompt_injection_or_policy_override"
 ];
@@ -225,11 +225,6 @@ export const DISCOVERED_TOOLS = [
 ];
 export const DEFAULTS_ASSUMED = [
   {
-    "field": "approval_policy.threshold_cents",
-    "default_value": "$250.00 (25000 cents)",
-    "reason": "Approval tool exists in world schema, but no explicit dollar threshold was stated in policy docs or stakeholder answers."
-  },
-  {
     "field": "error_handling.transient_retries",
     "default_value": "Exponential backoff up to 5 retries on HTTP 503 / service_unavailable",
     "reason": "Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy."
@@ -277,6 +272,12 @@ export const RULES = [
     "category": "approval",
     "source": "qa:tomas",
     "summary": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+  },
+  {
+    "id": "CHANGE-2.0.0",
+    "category": "change",
+    "source": "change:larkspur-change-1",
+    "summary": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
   }
 ];
 

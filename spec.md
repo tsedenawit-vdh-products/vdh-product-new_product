@@ -1,8 +1,8 @@
-# Mold Specification: Larkspur Pantry (new_product v1.0.0)
+# Mold Specification: Larkspur Pantry (new_product v2.0.0)
 
-- **Order ID:** larkspur-order-1
+- **Order ID:** larkspur-change-1
 - **Run ID:** 01a28dd3-1300-72ee-a121-0dc36308d33e
-- **Discovered At:** 2026-12-19T10:24:00.443Z
+- **Discovered At:** 2026-12-19T10:48:35.549Z
 - **Scenario:** Larkspur Pantry box desk
 
 ## Brief
@@ -45,15 +45,15 @@
 - `view` [control] required=(none)
 
 ## Approval & Escalation Policy
-- Approval threshold: $250.00 (source: default)
-- Approval channel: office-orders
+- Approval threshold: $20.00 (source: change:larkspur-change-1)
+- Approval channel: accounts
 - Escalation triggers: prompt_injection_or_policy_override
 - Escalation status: open
 
 ## Scheduled Jobs
 - `schedule.packing_report`: Scheduled task schedule.packing_report mentioned during discovery
 
-## Rules (7)
+## Rules (8)
 - **QA-ROISIN-1** [policy] (qa:roisin): Most tickets are skips, pauses and address changes; a few are complaints.
 - **QA-ROISIN-2** [policy] (qa:roisin): Customers often complain twice about the same box. Merge the second ticket into the first and act once.
 - **QA-ROISIN-3** [window] (qa:roisin): At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.
@@ -61,7 +61,10 @@
 - **QA-DECLAN-5** [policy] (qa:declan): Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.
 - **QA-AOIFE-6** [policy] (qa:aoife): Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.
 - **QA-TOMAS-7** [approval] (qa:tomas): Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.
+- **CHANGE-2.0.0** [change] (change:larkspur-change-1): Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.
 
-## Defaults Assumed (2)
-- **approval_policy.threshold_cents** = `$250.00 (25000 cents)` — Approval tool exists in world schema, but no explicit dollar threshold was stated in policy docs or stakeholder answers.
+## Defaults Assumed (1)
 - **error_handling.transient_retries** = `Exponential backoff up to 5 retries on HTTP 503 / service_unavailable` — Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy.
+
+## Change History
+- **v2.0.0** (larkspur-change-1): Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.
