@@ -1,9 +1,9 @@
 {
   "name": "new_product",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Generated product app for check-client_name (built by Verified Delivery Harness)",
+  "description": "Generated product app for Contract check shop (built by Verified Delivery Harness)",
   "scripts": {
     "start": "node src/server.mjs",
     "test": "node --test tests/policy.test.mjs"

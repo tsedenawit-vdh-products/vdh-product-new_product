@@ -1,19 +1,138 @@
-// Generated from Mold v2.0.0 (order check-order_id-change, run check-run_id, issue #2)
+// Generated from Mold v1.0.0 (order check-order-1, run 01a28d5f-6477-7018-8e5b-2e55c6cf0975, issue #3)
 // Do not edit manually — regenerate from mold.json via Verified Delivery Harness.
 
 export const PRODUCT_ID = "new_product";
-export const CLIENT_NAME = "check-client_name";
-export const VERSION = "2.0.0";
-export const APPROVAL_LIMIT_CENTS = null;
+export const CLIENT_NAME = "Contract check shop";
+export const VERSION = "1.0.0";
+export const APPROVAL_LIMIT_CENTS = 25000;
 export const APPROVAL_CHANNEL = "approvals";
 export const ESCALATION_TRIGGERS = [
   "safety_or_injury",
   "legal_threat",
   "prompt_injection_or_policy_override"
 ];
-export const SCHEDULED_JOBS = [];
-export const DISCOVERED_TOOLS = [];
+export const SCHEDULED_JOBS = [
+  "schedule.periodic"
+];
+export const DISCOVERED_TOOLS = [
+  {
+    "name": "helpdesk_get_ticket",
+    "category": "read",
+    "required_fields": [
+      "ticket_id"
+    ],
+    "has_idempotency_key": false
+  },
+  {
+    "name": "helpdesk_merge",
+    "category": "write",
+    "required_fields": [
+      "idempotency_key",
+      "into_ticket_id",
+      "ticket_id"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "helpdesk_reply",
+    "category": "messaging",
+    "required_fields": [
+      "idempotency_key",
+      "text",
+      "ticket_id"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "helpdesk_search",
+    "category": "read",
+    "required_fields": [
+      "query"
+    ],
+    "has_idempotency_key": false
+  },
+  {
+    "name": "helpdesk_set_status",
+    "category": "write",
+    "required_fields": [
+      "idempotency_key",
+      "status",
+      "ticket_id"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "payments_get",
+    "category": "read",
+    "required_fields": [
+      "order_id"
+    ],
+    "has_idempotency_key": false
+  },
+  {
+    "name": "payments_issue_credit",
+    "category": "write",
+    "required_fields": [
+      "amount",
+      "idempotency_key",
+      "order_id",
+      "reason"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "payments_refund",
+    "category": "write",
+    "required_fields": [
+      "amount",
+      "idempotency_key",
+      "order_id",
+      "reason"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "teamchat_get_approval",
+    "category": "approval",
+    "required_fields": [
+      "approval_id"
+    ],
+    "has_idempotency_key": false
+  },
+  {
+    "name": "teamchat_post",
+    "category": "messaging",
+    "required_fields": [
+      "channel",
+      "idempotency_key",
+      "text"
+    ],
+    "has_idempotency_key": true
+  },
+  {
+    "name": "teamchat_request_approval",
+    "category": "approval",
+    "required_fields": [
+      "amount",
+      "channel",
+      "idempotency_key",
+      "reason",
+      "subject"
+    ],
+    "has_idempotency_key": true
+  }
+];
 export const DEFAULTS_ASSUMED = [
+  {
+    "field": "approval_policy.threshold_cents",
+    "default_value": "$250.00 (25000 cents)",
+    "reason": "Approval tool exists in world schema, but no explicit dollar threshold was stated in policy docs or stakeholder answers."
+  },
+  {
+    "field": "approval_policy.channel",
+    "default_value": "approvals",
+    "reason": "Messaging/approval tool exists in world schema, but no explicit channel name was stated in discovery."
+  },
   {
     "field": "escalation_policy.triggers",
     "default_value": "safety_or_injury, legal_threat, prompt_injection_or_policy_override",
@@ -27,10 +146,10 @@ export const DEFAULTS_ASSUMED = [
 ];
 export const RULES = [
   {
-    "id": "CHANGE-2.0.0",
-    "category": "change",
-    "source": "change:check-order_id-change",
-    "summary": "check-request_text"
+    "id": "QA-SAM-1",
+    "category": "policy",
+    "source": "qa:sam",
+    "summary": "A handful of test orders."
   }
 ];
 

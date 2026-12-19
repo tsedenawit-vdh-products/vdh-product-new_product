@@ -1,8 +1,8 @@
 {
   "product_id": "new_product",
-  "version": "2.0.0",
-  "order_id": "check-order_id-change",
-  "run_id": "check-run_id",
-  "issue_id": 2,
-  "built_at": "2026-12-19T08:15:59.379Z"
+  "version": "1.0.0",
+  "order_id": "check-order-1",
+  "run_id": "01a28d5f-6477-7018-8e5b-2e55c6cf0975",
+  "issue_id": 3,
+  "built_at": "2026-12-19T08:24:06.973Z"
 }
