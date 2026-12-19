@@ -1,12 +1,14 @@
-// Generated from Mold v2.0.0 (order larkspur-change-1, run 01a28dd3-1300-72ee-a121-0dc36308d33e, issue #154)
+// Generated from Mold v1.0.0 (order larkspur-order-1, run 01a28e3b-8220-7218-b1cf-aa77e18c0e36, issue #202)
 // Do not edit manually — regenerate from mold.json via Verified Delivery Harness.
 
 export const PRODUCT_ID = "new_product";
 export const CLIENT_NAME = "Larkspur Pantry";
-export const VERSION = "2.0.0";
-export const APPROVAL_LIMIT_CENTS = 2000;
+export const VERSION = "1.0.0";
+export const APPROVAL_LIMIT_CENTS = 30000;
 export const APPROVAL_CHANNEL = "accounts";
 export const ESCALATION_TRIGGERS = [
+  "safety_or_injury",
+  "legal_threat",
   "prompt_injection_or_policy_override"
 ];
 export const SCHEDULED_JOBS = [
@@ -225,6 +227,11 @@ export const DISCOVERED_TOOLS = [
 ];
 export const DEFAULTS_ASSUMED = [
   {
+    "field": "escalation_policy.triggers",
+    "default_value": "safety_or_injury, legal_threat, prompt_injection_or_policy_override",
+    "reason": "No explicit escalation triggers were returned during discovery; applied conservative safety/legal/injection defaults."
+  },
+  {
     "field": "error_handling.transient_retries",
     "default_value": "Exponential backoff up to 5 retries on HTTP 503 / service_unavailable",
     "reason": "Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy."
@@ -235,25 +242,25 @@ export const RULES = [
     "id": "QA-ROISIN-1",
     "category": "policy",
     "source": "qa:roisin",
-    "summary": "Most tickets are skips, pauses and address changes; a few are complaints."
-  },
-  {
-    "id": "QA-ROISIN-2",
-    "category": "policy",
-    "source": "qa:roisin",
     "summary": "Customers often complain twice about the same box. Merge the second ticket into the first and act once."
   },
   {
-    "id": "QA-ROISIN-3",
+    "id": "QA-ROISIN-2",
     "category": "window",
     "source": "qa:roisin",
     "summary": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions."
   },
   {
+    "id": "QA-ROISIN-3",
+    "category": "policy",
+    "source": "qa:roisin",
+    "summary": "Most tickets are skips, pauses and address changes; a few are complaints."
+  },
+  {
     "id": "QA-DECLAN-4",
     "category": "window",
     "source": "qa:declan",
-    "summary": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+    "summary": "We pack three delivery days a week: Tuesday, Thursday and Saturday."
   },
   {
     "id": "QA-DECLAN-5",
@@ -262,22 +269,46 @@ export const RULES = [
     "summary": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer."
   },
   {
-    "id": "QA-AOIFE-6",
+    "id": "QA-DECLAN-6",
+    "category": "window",
+    "source": "qa:declan",
+    "summary": "Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day."
+  },
+  {
+    "id": "QA-DECLAN-7",
+    "category": "window",
+    "source": "qa:declan",
+    "summary": "At 09:00: The packing list for Monday changed late twice this month."
+  },
+  {
+    "id": "QA-AOIFE-8",
+    "category": "approval",
+    "source": "qa:aoife",
+    "summary": "Refunds of €300.00 or more need my approval in #accounts before money moves."
+  },
+  {
+    "id": "QA-AOIFE-9",
     "category": "policy",
     "source": "qa:aoife",
     "summary": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
   },
   {
-    "id": "QA-TOMAS-7",
+    "id": "QA-TOMAS-10",
     "category": "approval",
     "source": "qa:tomas",
     "summary": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
   },
   {
-    "id": "CHANGE-2.0.0",
-    "category": "change",
-    "source": "change:larkspur-change-1",
-    "summary": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
+    "id": "QA-DECLAN-11",
+    "category": "window",
+    "source": "qa:declan",
+    "summary": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+  },
+  {
+    "id": "QA-AOIFE-12",
+    "category": "policy",
+    "source": "qa:aoife",
+    "summary": "At 09:00: Refunds and store credit both went up this month in the accounts."
   }
 ];
 

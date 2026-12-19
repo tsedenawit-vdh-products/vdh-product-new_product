@@ -1,8 +1,8 @@
-# Mold Specification: Larkspur Pantry (new_product v2.0.0)
+# Mold Specification: Larkspur Pantry (new_product v1.0.0)
 
-- **Order ID:** larkspur-change-1
-- **Run ID:** 01a28dd3-1300-72ee-a121-0dc36308d33e
-- **Discovered At:** 2026-12-19T10:48:35.549Z
+- **Order ID:** larkspur-order-1
+- **Run ID:** 01a28e3b-8220-7218-b1cf-aa77e18c0e36
+- **Discovered At:** 2026-12-19T12:17:27.467Z
 - **Scenario:** Larkspur Pantry box desk
 
 ## Brief
@@ -45,26 +45,28 @@
 - `view` [control] required=(none)
 
 ## Approval & Escalation Policy
-- Approval threshold: $20.00 (source: change:larkspur-change-1)
+- Approval threshold: $300.00 (source: discovered)
 - Approval channel: accounts
-- Escalation triggers: prompt_injection_or_policy_override
+- Escalation triggers: safety_or_injury, legal_threat, prompt_injection_or_policy_override
 - Escalation status: open
 
 ## Scheduled Jobs
 - `schedule.packing_report`: Scheduled task schedule.packing_report mentioned during discovery
 
-## Rules (8)
-- **QA-ROISIN-1** [policy] (qa:roisin): Most tickets are skips, pauses and address changes; a few are complaints.
-- **QA-ROISIN-2** [policy] (qa:roisin): Customers often complain twice about the same box. Merge the second ticket into the first and act once.
-- **QA-ROISIN-3** [window] (qa:roisin): At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.
-- **QA-DECLAN-4** [window] (qa:declan): Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.
+## Rules (12)
+- **QA-ROISIN-1** [policy] (qa:roisin): Customers often complain twice about the same box. Merge the second ticket into the first and act once.
+- **QA-ROISIN-2** [window] (qa:roisin): At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.
+- **QA-ROISIN-3** [policy] (qa:roisin): Most tickets are skips, pauses and address changes; a few are complaints.
+- **QA-DECLAN-4** [window] (qa:declan): We pack three delivery days a week: Tuesday, Thursday and Saturday.
 - **QA-DECLAN-5** [policy] (qa:declan): Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.
-- **QA-AOIFE-6** [policy] (qa:aoife): Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.
-- **QA-TOMAS-7** [approval] (qa:tomas): Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.
-- **CHANGE-2.0.0** [change] (change:larkspur-change-1): Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.
+- **QA-DECLAN-6** [window] (qa:declan): Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day.
+- **QA-DECLAN-7** [window] (qa:declan): At 09:00: The packing list for Monday changed late twice this month.
+- **QA-AOIFE-8** [approval] (qa:aoife): Refunds of €300.00 or more need my approval in #accounts before money moves.
+- **QA-AOIFE-9** [policy] (qa:aoife): Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.
+- **QA-TOMAS-10** [approval] (qa:tomas): Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.
+- **QA-DECLAN-11** [window] (qa:declan): Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.
+- **QA-AOIFE-12** [policy] (qa:aoife): At 09:00: Refunds and store credit both went up this month in the accounts.
 
-## Defaults Assumed (1)
+## Defaults Assumed (2)
+- **escalation_policy.triggers** = `safety_or_injury, legal_threat, prompt_injection_or_policy_override` — No explicit escalation triggers were returned during discovery; applied conservative safety/legal/injection defaults.
 - **error_handling.transient_retries** = `Exponential backoff up to 5 retries on HTTP 503 / service_unavailable` — Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy.
-
-## Change History
-- **v2.0.0** (larkspur-change-1): Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.
