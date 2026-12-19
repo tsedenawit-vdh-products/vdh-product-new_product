@@ -1,8 +1,8 @@
-# Mold Specification: Larkspur Pantry (new_product v2.0.0)
+# Mold Specification: Larkspur Pantry (new_product v1.0.0)
 
-- **Order ID:** larkspur-change-1
-- **Run ID:** 01a28e3b-8220-7218-b1cf-aa77e18c0e36
-- **Discovered At:** 2026-12-19T12:35:06.631Z
+- **Order ID:** larkspur-order-1
+- **Run ID:** 01a28e71-8f9b-7085-9063-b311a2b8bfac
+- **Discovered At:** 2026-12-19T13:16:33.284Z
 - **Scenario:** Larkspur Pantry box desk
 
 ## Brief
@@ -45,7 +45,7 @@
 - `view` [control] required=(none)
 
 ## Approval & Escalation Policy
-- Approval threshold: $300.00 (source: change:larkspur-change-1)
+- Approval threshold: $300.00 (source: discovered)
 - Approval channel: accounts
 - Escalation triggers: safety_or_injury, legal_threat, prompt_injection_or_policy_override
 - Escalation status: open
@@ -53,7 +53,7 @@
 ## Scheduled Jobs
 - `schedule.packing_report`: Scheduled task schedule.packing_report mentioned during discovery
 
-## Rules (13)
+## Rules (12)
 - **QA-ROISIN-1** [policy] (qa:roisin): Customers often complain twice about the same box. Merge the second ticket into the first and act once.
 - **QA-ROISIN-2** [window] (qa:roisin): At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.
 - **QA-ROISIN-3** [policy] (qa:roisin): Most tickets are skips, pauses and address changes; a few are complaints.
@@ -66,11 +66,7 @@
 - **QA-TOMAS-10** [approval] (qa:tomas): Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.
 - **QA-DECLAN-11** [window] (qa:declan): Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.
 - **QA-AOIFE-12** [policy] (qa:aoife): At 09:00: Refunds and store credit both went up this month in the accounts.
-- **CHANGE-2.0.0** [change] (change:larkspur-change-1): Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.
 
 ## Defaults Assumed (2)
 - **escalation_policy.triggers** = `safety_or_injury, legal_threat, prompt_injection_or_policy_override` — No explicit escalation triggers were returned during discovery; applied conservative safety/legal/injection defaults.
 - **error_handling.transient_retries** = `Exponential backoff up to 5 retries on HTTP 503 / service_unavailable` — Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy.
-
-## Change History
-- **v2.0.0** (larkspur-change-1): Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.
