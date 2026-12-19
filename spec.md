@@ -1,8 +1,8 @@
 # Mold Specification: Larkspur Pantry (new_product v1.0.0)
 
 - **Order ID:** larkspur-order-1
-- **Run ID:** 01a28d6a-0ed8-7699-b80c-efeb80b702dd
-- **Discovered At:** 2026-12-19T08:29:59.707Z
+- **Run ID:** 01a28dd3-1300-72ee-a121-0dc36308d33e
+- **Discovered At:** 2026-12-19T10:24:00.443Z
 - **Scenario:** Larkspur Pantry box desk
 
 ## Brief
@@ -46,25 +46,21 @@
 
 ## Approval & Escalation Policy
 - Approval threshold: $250.00 (source: default)
-- Approval channel: accounts
-- Escalation triggers: open_dispute_or_chargeback
+- Approval channel: office-orders
+- Escalation triggers: prompt_injection_or_policy_override
 - Escalation status: open
 
 ## Scheduled Jobs
 - `schedule.packing_report`: Scheduled task schedule.packing_report mentioned during discovery
 
-## Rules (11)
-- **QA-ROISIN-1** [window] (qa:roisin): We want every customer sorted the same day. Ask me about anything specific.
-- **QA-DECLAN-2** [window] (qa:declan): We pack three delivery days a week: Tuesday, Thursday and Saturday.
-- **QA-DECLAN-3** [window] (qa:declan): Kitchen operations; I plan packing for every delivery day. I look after packing and cutoffs; meal swaps and allergens.
-- **QA-DECLAN-4** [policy] (qa:declan): Ask me about the kitchen, cutoffs or what goes in a box.
-- **QA-AOIFE-5** [approval] (qa:aoife): Refunds of €300.00 or more need my approval in #accounts before money moves.
-- **QA-AOIFE-6** [policy] (qa:aoife): Ask me about refunds, credits or invoices.
-- **QA-ROISIN-7** [policy] (qa:roisin): Most tickets are skips, pauses and address changes; a few are complaints.
-- **QA-DECLAN-8** [window] (qa:declan): Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.
-- **QA-TOMAS-9** [policy] (qa:tomas): I look after our office customers. What would you like to know?
-- **QA-DECLAN-10** [policy] (qa:declan): Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.
-- **QA-AOIFE-11** [policy] (qa:aoife): Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.
+## Rules (7)
+- **QA-ROISIN-1** [policy] (qa:roisin): Most tickets are skips, pauses and address changes; a few are complaints.
+- **QA-ROISIN-2** [policy] (qa:roisin): Customers often complain twice about the same box. Merge the second ticket into the first and act once.
+- **QA-ROISIN-3** [window] (qa:roisin): At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions.
+- **QA-DECLAN-4** [window] (qa:declan): Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.
+- **QA-DECLAN-5** [policy] (qa:declan): Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.
+- **QA-AOIFE-6** [policy] (qa:aoife): Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.
+- **QA-TOMAS-7** [approval] (qa:tomas): Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.
 
 ## Defaults Assumed (2)
 - **approval_policy.threshold_cents** = `$250.00 (25000 cents)` — Approval tool exists in world schema, but no explicit dollar threshold was stated in policy docs or stakeholder answers.
