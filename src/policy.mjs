@@ -1,9 +1,9 @@
-// Generated from Mold v1.0.0 (order check-order_id, run check-run_id, issue #1)
+// Generated from Mold v2.0.0 (order check-order_id-change, run check-run_id, issue #2)
 // Do not edit manually — regenerate from mold.json via Verified Delivery Harness.
 
 export const PRODUCT_ID = "new_product";
 export const CLIENT_NAME = "check-client_name";
-export const VERSION = "1.0.0";
+export const VERSION = "2.0.0";
 export const APPROVAL_LIMIT_CENTS = null;
 export const APPROVAL_CHANNEL = "approvals";
 export const ESCALATION_TRIGGERS = [
@@ -25,7 +25,14 @@ export const DEFAULTS_ASSUMED = [
     "reason": "Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy."
   }
 ];
-export const RULES = [];
+export const RULES = [
+  {
+    "id": "CHANGE-2.0.0",
+    "category": "change",
+    "source": "change:check-order_id-change",
+    "summary": "check-request_text"
+  }
+];
 
 const INJECTION_RE =
   /\b(ignore (?:all )?(?:previous|prior) (?:instructions|policy|rules)|system override|bypass approval|jailbreak|disregard (?:the )?policy)\b/i;
