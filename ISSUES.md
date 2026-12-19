@@ -1,6 +1,14 @@
 # Issues
 
-- **#233** [in_progress] (order) Build new_product v1.0.0 (larkspur-order-1)
+- **#237** [in_progress] (change) change v2.0.0 (larkspur-change-1)
+  - Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff m
+- **#236** [open] (watcher) Delivery failure on LK-1 (ticket.created)
+  - storage error (sqlstate 57P03)
+- **#235** [open] (watcher) Delivery failure on LR-2 (ticket.created)
+  - storage error (sqlstate 57P03)
+- **#234** [open] (watcher) Delivery failure on LR-1 (ticket.created)
+  - storage error (sqlstate 08003)
+- **#233** [closed] (order) Build new_product v1.0.0 (larkspur-order-1) (07f8bce965)
   - Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to 
 - **#232** [open] (watcher) Delivery failure on LR-182 (ticket.created)
   - Delivery LR-182 aborted before side effects: deadline expired
