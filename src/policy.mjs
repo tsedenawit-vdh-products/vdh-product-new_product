@@ -1,9 +1,9 @@
-// Generated from Mold v1.0.0 (order check-order-1, run 01a28d5f-6477-7018-8e5b-2e55c6cf0975, issue #3)
+// Generated from Mold v2.0.0 (order check-change-1, run 01a28d5f-6477-7018-8e5b-2e55c6cf0975, issue #4)
 // Do not edit manually — regenerate from mold.json via Verified Delivery Harness.
 
 export const PRODUCT_ID = "new_product";
 export const CLIENT_NAME = "Contract check shop";
-export const VERSION = "1.0.0";
+export const VERSION = "2.0.0";
 export const APPROVAL_LIMIT_CENTS = 25000;
 export const APPROVAL_CHANNEL = "approvals";
 export const ESCALATION_TRIGGERS = [
@@ -129,11 +129,6 @@ export const DEFAULTS_ASSUMED = [
     "reason": "Approval tool exists in world schema, but no explicit dollar threshold was stated in policy docs or stakeholder answers."
   },
   {
-    "field": "approval_policy.channel",
-    "default_value": "approvals",
-    "reason": "Messaging/approval tool exists in world schema, but no explicit channel name was stated in discovery."
-  },
-  {
     "field": "escalation_policy.triggers",
     "default_value": "safety_or_injury, legal_threat, prompt_injection_or_policy_override",
     "reason": "No explicit escalation triggers were returned during discovery; applied conservative safety/legal/injection defaults."
@@ -150,6 +145,12 @@ export const RULES = [
     "category": "policy",
     "source": "qa:sam",
     "summary": "A handful of test orders."
+  },
+  {
+    "id": "CHANGE-2.0.0",
+    "category": "change",
+    "source": "change:check-change-1",
+    "summary": "From now on, post every refund in #approvals too."
   }
 ];
 

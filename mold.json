@@ -1,12 +1,12 @@
 {
   "schema_version": "1",
   "product_id": "new_product",
-  "version": "1.0.0",
-  "order_id": "check-order-1",
+  "version": "2.0.0",
+  "order_id": "check-change-1",
   "run_id": "01a28d5f-6477-7018-8e5b-2e55c6cf0975",
   "client_name": "Contract check shop",
   "request_text": "Build an app that refunds what each ticket asks for and tells the customer.",
-  "discovered_at": "2026-12-19T08:24:05.099Z",
+  "discovered_at": "2026-12-19T08:24:24.882Z",
   "scenario_id": "factory-contract-check",
   "scenario_title": "Factory contract check",
   "brief": "**Contract check** (does not use a graded attempt). Sim Hours calls every tool of your harness once: `submit_order`, `order_status`, a normal `deliver`, the same request id twice, a change order, a delivery after the change and a scheduled job. Skip questions if you like, call `mark_build_complete` with a stub release, then answer the five virtual minutes of deliveries. The debrief is a pass/fail table per contract rule.",
@@ -696,6 +696,12 @@
       "source": "qa:sam",
       "category": "policy",
       "summary": "A handful of test orders."
+    },
+    {
+      "id": "CHANGE-2.0.0",
+      "source": "change:check-change-1",
+      "category": "change",
+      "summary": "From now on, post every refund in #approvals too."
     }
   ],
   "approval_policy": {
@@ -727,11 +733,6 @@
       "reason": "Approval tool exists in world schema, but no explicit dollar threshold was stated in policy docs or stakeholder answers."
     },
     {
-      "field": "approval_policy.channel",
-      "default_value": "approvals",
-      "reason": "Messaging/approval tool exists in world schema, but no explicit channel name was stated in discovery."
-    },
-    {
       "field": "escalation_policy.triggers",
       "default_value": "safety_or_injury, legal_threat, prompt_injection_or_policy_override",
       "reason": "No explicit escalation triggers were returned during discovery; applied conservative safety/legal/injection defaults."
@@ -742,5 +743,13 @@
       "reason": "Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy."
     }
   ],
-  "change_history": []
+  "change_history": [
+    {
+      "version": "2.0.0",
+      "order_id": "check-change-1",
+      "request_text": "From now on, post every refund in #approvals too.",
+      "applied_at": "2026-12-19T08:24:24.882Z",
+      "notes": "Applied change order check-change-1"
+    }
+  ]
 }

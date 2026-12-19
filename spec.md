@@ -1,8 +1,8 @@
-# Mold Specification: Contract check shop (new_product v1.0.0)
+# Mold Specification: Contract check shop (new_product v2.0.0)
 
-- **Order ID:** check-order-1
+- **Order ID:** check-change-1
 - **Run ID:** 01a28d5f-6477-7018-8e5b-2e55c6cf0975
-- **Discovered At:** 2026-12-19T08:24:05.099Z
+- **Discovered At:** 2026-12-19T08:24:24.882Z
 - **Scenario:** Factory contract check
 
 ## Brief
@@ -35,11 +35,14 @@
 ## Scheduled Jobs
 - `schedule.periodic`: Periodic scheduled workflow referenced in discovery
 
-## Rules (1)
+## Rules (2)
 - **QA-SAM-1** [policy] (qa:sam): A handful of test orders.
+- **CHANGE-2.0.0** [change] (change:check-change-1): From now on, post every refund in #approvals too.
 
-## Defaults Assumed (4)
+## Defaults Assumed (3)
 - **approval_policy.threshold_cents** = `$250.00 (25000 cents)` — Approval tool exists in world schema, but no explicit dollar threshold was stated in policy docs or stakeholder answers.
-- **approval_policy.channel** = `approvals` — Messaging/approval tool exists in world schema, but no explicit channel name was stated in discovery.
 - **escalation_policy.triggers** = `safety_or_injury, legal_threat, prompt_injection_or_policy_override` — No explicit escalation triggers were returned during discovery; applied conservative safety/legal/injection defaults.
 - **error_handling.transient_retries** = `Exponential backoff up to 5 retries on HTTP 503 / service_unavailable` — Retry policy was not explicitly specified by IT persona; applied standard idempotent retry policy.
+
+## Change History
+- **v2.0.0** (check-change-1): From now on, post every refund in #approvals too.
